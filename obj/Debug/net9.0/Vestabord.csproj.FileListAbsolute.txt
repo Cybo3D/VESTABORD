@@ -1,0 +1,14 @@
+C:\Users\techn\Desktop\School\C#\Vestabord\bin\Debug\net9.0\Vestabord.exe
+C:\Users\techn\Desktop\School\C#\Vestabord\bin\Debug\net9.0\Vestabord.deps.json
+C:\Users\techn\Desktop\School\C#\Vestabord\bin\Debug\net9.0\Vestabord.runtimeconfig.json
+C:\Users\techn\Desktop\School\C#\Vestabord\bin\Debug\net9.0\Vestabord.dll
+C:\Users\techn\Desktop\School\C#\Vestabord\bin\Debug\net9.0\Vestabord.pdb
+C:\Users\techn\Desktop\School\C#\Vestabord\obj\Debug\net9.0\Vestabord.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\techn\Desktop\School\C#\Vestabord\obj\Debug\net9.0\Vestabord.AssemblyInfoInputs.cache
+C:\Users\techn\Desktop\School\C#\Vestabord\obj\Debug\net9.0\Vestabord.AssemblyInfo.cs
+C:\Users\techn\Desktop\School\C#\Vestabord\obj\Debug\net9.0\Vestabord.csproj.CoreCompileInputs.cache
+C:\Users\techn\Desktop\School\C#\Vestabord\obj\Debug\net9.0\Vestabord.dll
+C:\Users\techn\Desktop\School\C#\Vestabord\obj\Debug\net9.0\refint\Vestabord.dll
+C:\Users\techn\Desktop\School\C#\Vestabord\obj\Debug\net9.0\Vestabord.pdb
+C:\Users\techn\Desktop\School\C#\Vestabord\obj\Debug\net9.0\Vestabord.genruntimeconfig.cache
+C:\Users\techn\Desktop\School\C#\Vestabord\obj\Debug\net9.0\ref\Vestabord.dll

@@ -1,0 +1,98 @@
+using System;
+using System.Net.Http;
+using System.Text.Json;
+
+class Program
+{
+    char[] vestaLetterArray = new char[]
+    {
+        ' ', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J',
+        'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T',
+        'U', 'V', 'W', 'X', 'Y', 'Z',
+
+        '1', '2', '3', '4', '5', '6', '7', '8', '9', '0',
+
+        '!', '@', '#', '$', '(', ')', '-', '+', '&', '=', 
+        ';', ':', '\'', '"', '%', ',', '.', '/', '?', '°',
+
+        '♥', // Heart (Note: supported on Vestaboard Note only)
+
+        // 'R', // Red
+        // 'O', // Orange
+        // 'Y', // Yellow
+        // 'G', // Green
+        // 'B', // Blue
+        // 'V', // Violet
+        // 'W', // White
+        // 'K', // Black
+        // '■'  // Filled
+    };
+
+    int[][] vestaBord = new int[6][]
+    {
+        new int[22]{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+        new int[22]{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+        new int[22]{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+        new int[22]{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+        new int[22]{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+        new int[22]{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+    };
+
+    string url = "http://192.168.42.2:7000/local-api/message";
+
+    static async Task Main()
+    {
+        Program prorgram = new Program();
+
+        string text = "";
+
+        // Console.Write("Push: ");
+        // text += Console.ReadLine();
+        await prorgram.TimeUpdater();
+    }
+    
+    async Task TimeUpdater()
+    {
+        string text = "";
+
+        text = DateTime.Now.ToString();
+        await WriteToVestaBoard(text);
+        System.Threading.Thread.Sleep(100);
+        await TimeUpdater();
+    }
+
+    async Task WriteToVestaBoard(string text)
+    {
+        int index = 0;
+        int line = 0;
+        foreach (char character in text)
+        {
+            int VestaCharInt = 0;
+            if (index >= 22)
+            {
+                index = 0;
+                line++;
+            }
+            for (int x = 0; x < vestaLetterArray.Length; x++)
+            {
+                if (char.ToUpper(character) == vestaLetterArray[x])
+                {
+                    VestaCharInt = x;
+                }
+            }
+
+            vestaBord[line][index] = VestaCharInt;
+            index++;
+        }
+
+        HttpClient client = new HttpClient();
+        var content = new StringContent(JsonSerializer.Serialize(vestaBord));
+        client.BaseAddress = new Uri(url);
+
+        client.DefaultRequestHeaders.Add("X-Vestaboard-Local-Api-Key", "NTIwMDBkNjctOTQ0My00NjJkLTg4NjItZWQyMmM3ZmNjODkw");
+
+        var response = await client.PostAsync(url, content);
+
+        Console.WriteLine(await response.Content.ReadAsStringAsync());
+    }
+}
